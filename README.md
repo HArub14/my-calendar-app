@@ -41,6 +41,8 @@
 
 ## 目次
 
+- [デプロイ先](#-デプロイ先)
+- [スクリーンショット](#-スクリーンショット)
 - [主な機能](#主な機能)
 - [技術スタック](#技術スタック)
 - [AWS 構成](#aws-構成)
@@ -399,7 +401,9 @@ http://localhost:5173 でアクセス（Vite が `/api` → `http://localhost:80
 | `PUT` | `/api/v1/categories/{id}` | カテゴリ更新 |
 | `DELETE` | `/api/v1/categories/{id}` | カテゴリ削除 |
 
-**インタラクティブドキュメント**: http://localhost:8002/docs（Swagger UI）
+**インタラクティブドキュメント（本番）**: https://13-158-131-92.sslip.io/docs（Swagger UI）
+
+**インタラクティブドキュメント（開発）**: http://localhost:8002/docs
 
 ---
 
