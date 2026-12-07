@@ -26,6 +26,16 @@
 
     <div class="flex-1" />
 
+    <div class="relative">
+      <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none">&#128269;</span>
+      <input
+        :value="events.searchQuery"
+        @input="events.setSearch(($event.target as HTMLInputElement).value)"
+        placeholder="&#12452;&#12505;&#12531;&#12488;&#12434;&#26908;&#32034;"
+        class="pl-8 pr-3 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 w-44"
+      />
+    </div>
+
     <button
       @click="ui.openCreate()"
       class="flex items-center gap-1 px-3 py-1.5 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 transition-colors"

@@ -8,10 +8,18 @@ export const useEventsStore = defineStore('events', () => {
   const events = ref<Event[]>([])
   const currentDate = ref(new Date())
   const filterCategoryId = ref<number | null>(null)
+  const searchQuery = ref('')
 
   const filteredEvents = computed(() => {
-    if (filterCategoryId.value === null) return events.value
-    return events.value.filter(e => e.category?.id === filterCategoryId.value)
+    let result = events.value
+    if (filterCategoryId.value !== null)
+      result = result.filter(e => e.category?.id === filterCategoryId.value)
+    if (searchQuery.value.trim())
+      result = result.filter(e =>
+        e.title.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+        (e.description ?? '').toLowerCase().includes(searchQuery.value.toLowerCase()),
+      )
+    return result
   })
 
   function viewStart(): Date {
@@ -69,10 +77,15 @@ export const useEventsStore = defineStore('events', () => {
     filterCategoryId.value = categoryId
   }
 
+  function setSearch(query: string) {
+    searchQuery.value = query
+  }
+
   return {
     events,
     filteredEvents,
     filterCategoryId,
+    searchQuery,
     currentDate,
     fetchCurrent,
     prevMonth,
@@ -83,5 +96,6 @@ export const useEventsStore = defineStore('events', () => {
     update,
     remove,
     setFilter,
+    setSearch,
   }
 })

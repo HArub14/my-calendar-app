@@ -35,13 +35,18 @@
 
         <div class="space-y-0.5">
           <EventChip
-            v-for="event in eventsOnDay(day)"
+            v-for="event in visibleEventsOnDay(day)"
             :key="event.id"
             :event="event"
             draggable="true"
             @dragstart="onDragStart(event, $event)"
             @click.stop="ui.openEdit(event)"
           />
+          <div
+            v-if="eventsOnDay(day).length > 3"
+            class="text-xs text-gray-400 px-1 cursor-pointer hover:text-indigo-500"
+            @click.stop
+          >+{{ eventsOnDay(day).length - 3 }}&#20214;</div>
         </div>
       </div>
     </div>
@@ -93,6 +98,10 @@ function eventsOnDay(day: Date): Event[] {
   return eventsStore.filteredEvents.filter(event =>
     isSameDay(parseISO(event.start_at), day),
   )
+}
+
+function visibleEventsOnDay(day: Date): Event[] {
+  return eventsOnDay(day).slice(0, 3)
 }
 
 // Drag & Drop
