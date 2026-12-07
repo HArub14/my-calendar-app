@@ -1,4 +1,4 @@
-# schedule-app
+# my-calendar-app
 
 > 個人向けカレンダー Web アプリ — ログイン不要、すぐ使えるスケジュール管理ツール
 
