@@ -9,6 +9,12 @@
 ![Python](https://img.shields.io/badge/Python-3.15-3776ab?logo=python&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38bdf8?logo=tailwindcss&logoColor=white)
 
+## 🌐 デプロイ先
+
+**https://13-158-131-92.sslip.io**
+
+> AWS EC2 (Amazon Linux 2023) + RDS (MySQL 8.0) 構成。Let's Encrypt による HTTPS 対応済み。
+
 ---
 
 ## 目次
