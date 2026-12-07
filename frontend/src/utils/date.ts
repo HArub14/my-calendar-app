@@ -47,6 +47,9 @@ export function formatTime(date: Date | string): string {
 }
 
 export function toLocalDatetimeInput(iso: string): string {
-  const d = parseISO(iso)
+  // Treat naive ISO strings (no timezone) as UTC
+  const hasTimezone = /[Zz]|[+-]\d{2}:?\d{2}$/.test(iso)
+  const normalized = hasTimezone ? iso : iso + 'Z'
+  const d = parseISO(normalized)
   return format(d, "yyyy-MM-dd'T'HH:mm")
 }
